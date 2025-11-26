@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <style>
+        body { 
+    font-family: Arial; 
+    padding: 20px; 
+    text-align: center; /* instead of align:center */
+}
+
+table { 
+    width: 50%; 
+    margin: auto;        /* centers the table */
+    border-collapse: collapse; 
+}
+
+td, th { 
+    padding: 10px; 
+    border: 1px solid #999; 
+}
+
+h2 {
+    color: #0f0606;
+    text-align: center; /* correct property */
+}
+
+.main {
+    margin: auto;       /* centers the div */
+    width: 75%;
+    border: solid;
+    height: auto;       /* “random” is invalid */
+    padding: 20px;
+}
+
+</style>
+<head>
+    <title>Smart Event Scheduler</title>
+    <link rel="stylesheet" href="{% static 'events/style.css' %}">
+
+</head>
+<body>
+<div class="main">
+<h2>Upcoming Events</h2>
+
+<a href="/add/">Add Event</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reminder</th>
+        <th>Edit</th>
+        <th>Action</th>
+    </tr>
+
+    {% for e in events %}
+    <tr>
+        <td>{{ e.title }}</td>
+        <td>{{ e.date }}</td>
+        <td>{{ e.time }}</td>
+        <td>{{ e.reminder_time }}</td>
+        <td><a href="/update/{{e.id}}">Update</td>
+        <td><a href="/delete/{{ e.id }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</body>
+</html>
